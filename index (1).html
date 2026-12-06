@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تصحيحي بذكاء – من ورقة إلى قرار</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-soft: #eef5f1;
+      --primary: #0f6b4a;
+      --primary-dark: #094a33;
+      --primary-light: #e3f2ec;
+      --accent: #b8860b;
+      --accent-soft: #fdf7e7;
+      --text: #16221c;
+      --muted: #55685e;
+      --border: #d7e3dc;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --shadow: 0 8px 24px rgba(15, 107, 74, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      direction: rtl;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .topbar-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .pill.timer {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .pill.timer.urgent {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary-dark);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #966d08;
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-soft);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    .stepper-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stepper-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    .steps-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .step-chip {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .step-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .step-chip.done {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #9bd6be;
+    }
+
+    .step-chip.locked {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0b4f37 0%, #157a55 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 28px rgba(11, 79, 55, 0.2);
+    }
+
+    .hero h1 {
+      margin: 8px 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 780px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .hero-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .hero-box-label {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      display: block;
+    }
+
+    .hero-box-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .info-box h3, .info-box h4 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #bfd1c7;
+      font-size: 0.96rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-control:focus {
+      outline: 2px solid rgba(15, 107, 74, 0.25);
+      border-color: var(--primary);
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .option-btn.correct-picked {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong-picked {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+
+    .feedback-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 12px;
+      border: 1px solid transparent;
+      font-size: 0.94rem;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-soft);
+      border-color: #bbf7d0;
+      color: #14532d;
+    }
+
+    .feedback-box.err {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .subtab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .step10-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #fcfdfb;
+      margin-bottom: 14px;
+    }
+
+    .step10-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .step10-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .detail-points {
+      margin: 10px 0 0;
+      padding-right: 20px;
+      background: var(--surface-soft);
+      border-right: 3px solid var(--primary);
+      border-radius: 8px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      padding-left: 14px;
+    }
+
+    .detail-points li {
+      margin-bottom: 6px;
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .detail-points li:last-child {
+      margin-bottom: 0;
+    }
+
+    .certificate-frame {
+      border: 3px double var(--accent);
+      border-radius: 20px;
+      padding: 32px 26px;
+      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(184, 134, 11, 0.12);
+    }
+
+    .certificate-ribbon {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #8a6304;
+      border: 1px solid #ebd28a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .certificate-name {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 10px 0;
+      border-bottom: 2px dashed #d8c383;
+      display: inline-block;
+      padding: 4px 24px 8px;
+    }
+
+    .certificate-sigs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #eadcb0;
+    }
+
+    .sig-box strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
+    .sig-box span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 16, 0.55);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    @media print {
+      .topbar, .stepper-wrap, .subtabs, .no-print, .actions-row {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+      .certificate-frame {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "tasheehi_workshop_state_v1";
+      const PASS_KEY = "tasheehi_trainer_pass_v1";
+      const DEFAULT_PASS = "2030";
+      const TOTAL_SECONDS = 60 * 60;
+
+      const STAGES = [
+        { id: "welcome", title: "الترحيب" },
+        { id: "login", title: "تسجيل الدخول" },
+        { id: "pretest", title: "القياس القبلي" },
+        { id: "content", title: "المحتوى والتطبيق" },
+        { id: "posttest", title: "القياس البعدي" },
+        { id: "survey", title: "استبيان الرضا" },
+        { id: "outro", title: "الخاتمة" },
+        { id: "certificate", title: "الشهادة" },
+        { id: "followup", title: "قياس الأثر" }
+      ];
+
+      const PRE_QUESTIONS = [
+        {
+          q: "ما الهدف الأساسي من التحول من التصحيح الورقي التقليدي إلى التصحيح الذكي؟",
+          options: [
+            "تسريع التصحيح واستخراج مؤشرات دقيقة لدعم القرار التعليمي والعلاجي",
+            "الاستغناء عن دور المعلمة في متابعة مستوى الطالبات",
+            "رفع صعوبة الأسئلة لتقليل نسبة النجاح"
+          ],
+          correct: 0,
+          feedback: "التصحيح الذكي يختصر الوقت ويحوّل الدرجات إلى بيانات ومؤشرات تساعد على اتخاذ قرار تعليمي وعلاجي مبكر."
+        },
+        {
+          q: "ما الخطوة الأهم بعد ظهور نتائج الاختبار وتحليل أداء الطالبات؟",
+          options: [
+            "الاكتفاء برصد الدرجة النهائية دون مراجعة الفروق",
+            "بناء خطة علاجية وإثرائية موجهة بحسب المهارات المتقنة وغير المتقنة",
+            "إعادة الاختبار نفسه لجميع الطالبات دون تغيير"
+          ],
+          correct: 1,
+          feedback: "القرار التربوي الحقيقي يبدأ بتحديد مواطن القوة والضعف وبناء خطة علاجية وإثرائية مناسبة لكل فئة."
+        },
+        {
+          q: "كيف يسهم إشراك ولي الأمر في رفع مستوى الطالبة؟",
+          options: [
+            "بتأجيل إخبار الأسرة حتى نهاية الفصل الدراسي",
+            "بإرسال ورقة إجابة مبهمة دون توضيح نقاط التحسين",
+            "بمشاركة واضحة لنتيجة الطالبة وورقتها المصححة وخطوات الدعم المنزلية"
+          ],
+          correct: 2,
+          feedback: "التواصل الشفاف والمبكر مع ولي الأمر مدعوم بالورقة المصححة يعزّز التكامل بين المدرسة والمنزل."
+        },
+        {
+          q: "ما الذي يميّز قياس الأثر بعد تطبيق خطة المعالجة؟",
+          options: [
+            "مقارنة الأداء قبل التدخل وبعده لقياس مدى التحسن الفعلي",
+            "الاعتماد على الانطباع العام فقط دون مقارنة",
+            "تجاهل الطالبات اللاتي لم يختبرن في القياس الأول"
+          ],
+          correct: 0,
+          feedback: "قياس الأثر يعتمد على مقارنة موضوعية بين القياس القبلي والبعدي للتحقق من فاعلية التدخل."
+        },
+        {
+          q: "ما الضابط المهني السليم عند استخدام التطبيقات الذكية في التصحيح؟",
+          options: [
+            "إدخال بيانات عشوائية لتسريع التقرير",
+            "مراجعة جودة التصوير ومطابقة المفتاح والبيانات قبل اعتماد القرار",
+            "إهمال مراجعة الأوراق غير الواضحة"
+          ],
+          correct: 1,
+          feedback: "الدقة المهنية تتطلب وضوح التصوير وصحة المفتاح ومراجعة النتائج قبل الرصد أو إرسالها."
+        }
+      ];
+
+      const POST_QUESTIONS = [
+        {
+          q: "إذا أظهر تحليل الأسئلة تدني الإتقان في مهارة محددة لدى أغلبية الطالبات، فما القرار الأنسب؟",
+          options: [
+            "تخصيص معالجة صفية مركزة للمهارة وإعادة تقويمها بأسئلة مكافئة",
+            "تجاهل المهارة والانتقال السريع لوحدة جديدة",
+            "تعديل الدرجات يدوياً دون معالجة المهارة"
+          ],
+          correct: 0,
+          feedback: "معالجة المهارة المستهدفة ثم إعادة تقويمها يضمن معالجة الفجوة المعرفية بفاعلية."
+        },
+        {
+          q: "ما القيمة المضافة لربط ورقة الطالبة المصححة بإشعار ولي الأمر؟",
+          options: [
+            "زيادة حجم الملفات الورقية فقط",
+            "تمكين ولي الأمر من رؤية الأخطاء والدرجة بدقة ومتابعة الخطة العلاجية",
+            "إلغاء الحاجة إلى التغذية الراجعة الصفية"
+          ],
+          correct: 1,
+          feedback: "إتاحة الورقة المصححة لولي الأمر تجعل المتابعة المنزلية مبنية على شواهد واضحة."
+        },
+        {
+          q: "كيف تفرّق المعلمة بين الطالبة المحتاجة لخطة علاجية والطالبة المؤهلة لخطة إثرائية؟",
+          options: [
+            "بحسب ترتيب الجلوس في الفصل",
+            "بحسب إتقان المهارات والنتائج التحليلية لكل طالبة",
+            "بحسب سرعة تسليم الورقة فقط"
+          ],
+          correct: 1,
+          feedback: "التمايز العلاجي والإثرائي يستند إلى مؤشرات الإتقان الفعلية لكل طالبة في الاختبار."
+        },
+        {
+          q: "متى يكون قياس الأثر أكثر دقة وموثوقية؟",
+          options: [
+            "عند مقارنة قياس قبلي وقياس بعدي بعد تنفيذ خطة علاجية خلال فترة متابعة",
+            "عند الاكتفاء بدرجة اختبار واحد فقط",
+            "عند جمع الدرجات دون ربطها بالمهارات"
+          ],
+          correct: 0,
+          feedback: "المقارنة بين القياس القبلي والبعدي بعد فترة تطبيق خطة المتابعة توضح الأثر الحقيقي."
+        },
+        {
+          q: "ما العبارة التي تلخص فلسفة «من ورقة إلى قرار»؟",
+          options: [
+            "الورقة المصححة محطة انطلاق لتحليل البيانات وبناء قرار تربوي مؤثر",
+            "الورقة المصححة هي نهاية المطاف بعد رصد الدرجة",
+            "التصحيح الآلي يغني عن التخطيط التعليمي"
+          ],
+          correct: 0,
+          feedback: "جوهر «من ورقة إلى قرار» هو تحويل مخرجات التصحيح إلى قرارات تعليمية وعلاجية وتواصلية مدروسة."
+        }
+      ];
+
+      const CHALLENGE_QUESTIONS = [
+        {
+          id: "c1",
+          title: "الحالة التطبيقية 1: قراءة مؤشرات الاختبار",
+          scenario: "أظهرت نتائج اختبار قصير أن متوسط الصف 32% وأن سؤالاً واحداً أخفقت فيه 80% من الطالبات بينما أتقنت بقية الطالبات الأسئلة الأخرى.",
+          question: "ما الإجراء الصحيح الذي تتخذه المعلمة بناءً على هذه النتيجة؟",
+          options: [
+            { text: "إعادة شرح المفهوم المرتبط بالسؤال المتعثر وتقديم نشاط علاجي مركز له", correct: true },
+            { text: "حذف السؤال من الاختبار دون مراجعة المفهوم", correct: false },
+            { text: "الانتقال مباشرة إلى الدرس التالي واعتبار النتيجة نهائية", correct: false }
+          ],
+          feedback: "إجابة صحيحة: التركيز على المهارة المتعثرة بمعالجة هادفة يعالج السبب الحقيقي لتدني الإجابة."
+        },
+        {
+          id: "c2",
+          title: "الحالة التطبيقية 2: التواصل الفعّال مع ولي الأمر",
+          scenario: "حصلت طالبة على 4 من 10 في اختبار وحدة دراسية، وتريد المعلمة إشراك ولي الأمر بشكل إيجابي وبنّاء.",
+          question: "ما الخطوة الأكثر فاعلية في التواصل مع ولي الأمر؟",
+          options: [
+            { text: "إرسال رسالة عامة تفيد بتدني الدرجة فقط", correct: false },
+            { text: "مشاركة الورقة المصححة مع توضيح المهارات المطلوب دعمها وخطوات المتابعة المنزلية", correct: true },
+            { text: "الانتظار حتى نهاية العام الدراسي لإبلاغ الأسرة", correct: false }
+          ],
+          feedback: "إجابة صحيحة: إرفاق الورقة المصححة مع خطوات عملية واضحة يمكّن ولي الأمر من المساندة الفعالة."
+        },
+        {
+          id: "c3",
+          title: "الحالة التطبيقية 3: بناء الخطط العلاجية والإثرائية",
+          scenario: "بعد تصحيح اختبار مهارات متعددة، تبيّن وجود مجموعة لم تتقن مهارتين، ومجموعة أخرى أتقنت جميع المهارات بتفوق.",
+          question: "كيف توظف المعلمة هذه النتائج بذكاء؟",
+          options: [
+            { text: "تطبيق خطة واحدة موحدة للجميع بغض النظر عن مستوى الإتقان", correct: false },
+            { text: "تأجيل أي خطة حتى الاختبار النهائي", correct: false },
+            { text: "توجيه خطة علاجية للمهارات غير المتقنة وخطة إثرائية للمتقنات", correct: true }
+          ],
+          feedback: "إجابة صحيحة: التمايز بين الخطة العلاجية والإثرائية يراعي الفروق الفردية ويعزز الإتقان."
+        },
+        {
+          id: "c4",
+          title: "الحالة التطبيقية 4: التحقق من الأثر بعد التدخل",
+          scenario: "نفّذت المعلمة خطة علاجية لمدة أسبوعين، ثم طبّقت قياساً بعدياً لمقارنته بالقياس القبلي.",
+          question: "كيف تقوّم المعلمة أثر الخطة العلاجية بدقة؟",
+          options: [
+            { text: "بمقارنة نتائج القياس البعدي بالقياس القبلي لمتابعة نسبة التحسن والفروق الفردية", correct: true },
+            { text: "بالاعتماد على عدد الأوراق التي تم تصويرها فقط", correct: false },
+            { text: "بتجاهل نتائج القياس القبلي والنظر لدرجة واحدة فقط", correct: false }
+          ],
+          feedback: "إجابة صحيحة: مقارنة القياس البعدي بالقبلي تكشف مدى تحقق التحسن الفعلي بعد التدخل."
+        }
+      ];
+
+      const STEPS_10 = [
+        {
+          num: 1,
+          title: "الدخول إلى قسم «اختباراتي» واختيار المسار المناسب",
+          summary: "البدء من واجهة التطبيق الرئيسية في «اختباراتي» للاطلاع على صلاحية الباقة والاختيار بين «التصحيح السريع» أو «الاختبارات الجاهزة» أو إنشاء اختبار جديد.",
+          details: [
+            "التحقق من حالة الباقة وصلاحيتها أعلى الشاشة في تبويب «اختباراتي».",
+            "استخدام «التصحيح السريع» لتصوير أوراق الطالبات أو رفعها ليتم تصحيحها تلقائياً.",
+            "الاعتماد على «الاختبارات الجاهزة» لاختبارات الفترات والنهائي والوحدات والدروس أو إنشاء اختبار جديد."
+          ]
+        },
+        {
+          num: 2,
+          title: "ضبط بيانات الاختبار وتحديد عدد الصفحات لكل طالبة",
+          summary: "الدخول إلى بطاقة الاختبار ومراجعة تبويبي «البيانات» و«التصحيح» وضبط عدد الصفحات المخصصة لكل طالبة قبل بدء المسح.",
+          details: [
+            "التأكد من بيانات المادة والصف والدرجة الكلية وتاريخ الاختبار في بطاقة الاختبار.",
+            "تحديد «صفحات لكل طالب» (مثل صفحة واحدة أو أكثر) لضمان ارتباط صفحات كل طالبة بشكل صحيح.",
+            "اختيار الشعبة أو المجموعة الدراسية المستهدفة لمتابعة عدد الأوراق المصححة بدقة."
+          ]
+        },
+        {
+          num: 3,
+          title: "طباعة الاختبار أو ورقة الإجابة المنفصلة وتجهيز النسخ",
+          summary: "الاستفادة من خيارات «طباعة / تحميل PDF» و«طباعة بأسماء الطلاب» أو «ورقة إجابة منفصلة (تظليل)» ومراجعة «صور الاختبار الأصلية».",
+          details: [
+            "معاينة الاختبار وتحميله أو طباعته بصيغة PDF قبل توزيعه على الطالبات.",
+            "استخدام «طباعة بأسماء الطلاب» لطباعة نسخة مخصصة لكل طالبة باسمها، أو «ورقة إجابة منفصلة (تظليل)» عند الحاجة.",
+            "التحقق من وضوح «صور الاختبار الأصلية» قبل بدء التصحيح لتجنب الأخطاء."
+          ]
+        },
+        {
+          num: 4,
+          title: "تصوير أو رفع الأوراق عبر الكاميرا أو المعرض أو PDF",
+          summary: "إدخال أوراق الطالبات بعد أداء الاختبار عبر «الكاميرا» أو «المعرض» أو «PDF» مع مراعاة إرشادات التصوير.",
+          details: [
+            "الالتزام بـ «تعليمات التصوير» من حيث الإضاءة الجيدة واستواء الورقة داخل الإطار.",
+            "الرفع الفردي أو الجماعي للصور أو ملفات PDF بحسب طبيعة التنفيذ في الحصة.",
+            "التأكد من ظهور عدد الأوراق التي تم تصحيحها ومرتبطة بالطالبات."
+          ]
+        },
+        {
+          num: 5,
+          title: "مراجعة الأوراق المصححة وإعادة تصحيح الأوراق المحتاجة",
+          summary: "تفقد بطاقات الطالبات بعد التصحيح ومراجعة الدرجات والنسب واستخدام «إعادة تصحيح عدة أوراق» عند الحاجة.",
+          details: [
+            "مراجعة درجة كل طالبة ونسبتها المئوية وحالة ارتباط الورقة بالطالبة.",
+            "استخدام «إعادة تصحيح عدة أوراق» أو إعادة تصحيح ورقة محددة إذا لزم تعديل التصوير أو المراجعة.",
+            "متابعة مؤشرات «تم التصحيح» و«المتوسط» و«ناجح» و«يحتاج تحسين»."
+          ]
+        },
+        {
+          num: 6,
+          title: "استعراض «التقارير وتحليل النتائج» ومؤشرات الإحصاءات",
+          summary: "الانتقال إلى «التقارير وتحليل النتائج» للاطلاع على «ملخص الإحصائيات» و«نسبة النجاح والحاجة إلى التحسين».",
+          details: [
+            "قراءة «ملخص الإحصائيات» مثل عدد الطلاب، المتوسط، متوسط الدرجة، أعلى نسبة، أدنى نسبة، والانحراف المعياري.",
+            "مراجعة توزيع الفئات بين من اجتز ومن يحتاج إلى تحسين أو دعم.",
+            "ربط المؤشرات الإحصائية بالواقع الصفي الفعلي قبل اتخاذ القرار."
+          ]
+        },
+        {
+          num: 7,
+          title: "قراءة «تحليل الأسئلة» وتحديد مواطن الصعوبة والسهولة",
+          summary: "فحص جدول «تحليل الأسئلة» لمعرفة أداء كل سؤال ومستوى صعوبته وسهولته وتصنيفه.",
+          details: [
+            "مقارنة عدد من أجاب ومن لم يجب والدرجة المحققة في كل سؤال.",
+            "الاطلاع على مؤشرات السهولة والصعوبة والتمييز وتصنيف السؤال (مثل مناسب أو صعب).",
+            "تحديد الأسئلة ذات الصعوبة المرتفعة أو انخفاض الإتقان لتوجيه الشرح والمعالجة."
+          ]
+        },
+        {
+          num: 8,
+          title: "تصدير التقارير والملفات بصيغ Excel وPDF وأوراق الطلاب",
+          summary: "استخراج الملفات التنظيمية والمرجعية من شاشة التحليل مثل «Excel»، «تقرير الاختبار»، «PDF ملخص»، «بطاقات الطلاب»، و«أوراق الطلاب».",
+          details: [
+            "تصدير ملف «Excel» لفرز البيانات وتحليلها أو حفظ سجل منظم للنتائج.",
+            "استخراج «تقرير الاختبار» و«PDF ملخص» للتوثيق والمشاركة الإدارية.",
+            "تجهيز «بطاقات الطلاب» و«أوراق الطلاب» للمراجعة أو الملفات الصفية."
+          ]
+        },
+        {
+          num: 9,
+          title: "رصد الدرجات وإرسال الأوراق المصححة إلى ولي الأمر",
+          summary: "إتمام «رصد في الإدارة الصفية» و«رصد في نور» وتفعيل «إظهار الورقة المصححة في رابط ولي الأمر» و«إرسال الأوراق المصححة إلى مدرستي».",
+          details: [
+            "رصد الدرجات في «الإدارة الصفية» ثم إدخالها في نظام «نور» بدقة.",
+            "تفعيل خيار «إظهار الورقة المصححة في رابط ولي الأمر» عند توفر الأوراق المصححة.",
+            "استخدام «إرسال الأوراق المصححة إلى مدرستي» لتمكين ولي الأمر من الاطلاع على ورقة الطالبة ودرجتها."
+          ]
+        },
+        {
+          num: 10,
+          title: "بناء «خطة علاجية وإثرائية» ومتابعة «قياس الأثر»",
+          summary: "إعداد «خطة علاجية وإثرائية» بحسب المهارات والمدة الزمنية، ومتابعة التحسن عبر «قياس الأثر» بين القياس القبلي والبعدي.",
+          details: [
+            "تصنيف الطالبات ضمن مسارات «علاجية» و«دعم وتثبيت» و«إثرائية» ومتابعة المهارات من خريطة المهارات.",
+            "تحديد فترة الخطة وتاريخ البدء والمتابعة وتصدير «ملف الخطة» أو مشاركته عبر «مدرستي».",
+            "مقارنة النتائج بين الاختبار القبلي والبعدي في «قياس الأثر» لقياس التحسن الفعلي واعتماد القرار التالي."
+          ]
+        }
+      ];
+
+      function defaultState() {
+        return {
+          stage: "welcome",
+          completedStages: [],
+          startedAt: null,
+          participant: {
+            name: "",
+            date: new Date().toISOString().slice(0, 10)
+          },
+          pretest: {
+            index: 0,
+            answers: [],
+            submitted: false,
+            score: 0
+          },
+          contentTab: "intro",
+          parentMsg: {
+            studentName: "",
+            scoreText: "",
+            skillNote: "",
+            includeSheet: true,
+            sentLog: []
+          },
+          challenge: {
+            answers: {}
+          },
+          posttest: {
+            index: 0,
+            answers: [],
+            submitted: false,
+            score: 0
+          },
+          survey: {
+            clarity: 0,
+            applicability: 0,
+            benefit: 0,
+            organization: 0,
+            overall: 0,
+            notes: "",
+            submitted: false
+          },
+          followup: {
+            appliedPlan: "",
+            impactLevel: "",
+            reflection: "",
+            nextAction: "",
+            submitted: false
+          },
+          records: []
+        };
+      }
+
+      function getTrainerPass() {
+        try {
+          return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
+        } catch (e) {
+          return DEFAULT_PASS;
+        }
+      }
+
+      function setTrainerPass(newPass) {
+        try {
+          localStorage.setItem(PASS_KEY, newPass);
+        } catch (e) {}
+      }
+
+      function loadState() {
+        const base = defaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          return {
+            ...base,
+            ...parsed,
+            participant: { ...base.participant, ...(parsed.participant || {}) },
+            pretest: { ...base.pretest, ...(parsed.pretest || {}) },
+            parentMsg: { ...base.parentMsg, ...(parsed.parentMsg || {}) },
+            challenge: { ...base.challenge, ...(parsed.challenge || {}) },
+            posttest: { ...base.posttest, ...(parsed.posttest || {}) },
+            survey: { ...base.survey, ...(parsed.survey || {}) },
+            followup: { ...base.followup, ...(parsed.followup || {}) },
+            records: Array.isArray(parsed.records) ? parsed.records : []
+          };
+        } catch (e) {
+          return base;
+        }
+      }
+
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let timerInterval = null;
+      let trainerModalOpen = false;
+      let trainerUnlocked = false;
+      let trainerPassInput = "";
+      let trainerError = "";
+      let newPassInput = "";
+      let passNotice = "";
+      let activeTrainerTab = "overview";
+      let noticeBanner = "";
+
+      function setNotice(msg) {
+        noticeBanner = msg;
+        render();
+      }
+
+      function getRemainingSeconds() {
+        if (!state.startedAt) return TOTAL_SECONDS;
+        const elapsed = Math.floor((Date.now() - state.startedAt) / 1000);
+        return Math.max(0, TOTAL_SECONDS - elapsed);
+      }
+
+      function formatTimer(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function ensureTimerRunning() {
+        if (!state.startedAt) {
+          state.startedAt = Date.now();
+          saveState(state);
+        }
+        if (!timerInterval) {
+          timerInterval = setInterval(() => {
+            const rem = getRemainingSeconds();
+            if (rem <= 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+            }
+            const el = document.getElementById("live-timer-pill");
+            if (el) {
+              el.textContent = "الوقت المتبقي: " + formatTimer(rem);
+              if (rem <= 300) {
+                el.classList.add("urgent");
+              } else {
+                el.classList.remove("urgent");
+              }
+            }
+          }, 1000);
+        }
+      }
+
+      function markStageDone(stageId) {
+        if (!state.completedStages.includes(stageId)) {
+          state.completedStages.push(stageId);
+        }
+      }
+
+      function canAccessStage(stageId) {
+        const idx = STAGES.findIndex((s) => s.id === stageId);
+        if (idx <= 0) return true;
+        if (stageId === "login") return true;
+        if (!state.participant.name.trim()) return false;
+        if (stageId === "pretest") return true;
+        if (!state.pretest.submitted) return false;
+        if (stageId === "content") return true;
+        if (stageId === "posttest") return true;
+        if (stageId === "survey") return state.posttest.submitted;
+        if (stageId === "outro") return state.survey.submitted;
+        if (stageId === "certificate") return state.survey.submitted;
+        if (stageId === "followup") return state.survey.submitted;
+        return true;
+      }
+
+      function goToStage(stageId) {
+        if (!canAccessStage(stageId)) {
+          setNotice("يرجى إتمام الخطوات السابقة بالترتيب قبل الانتقال إلى هذه المرحلة.");
+          return;
+        }
+        noticeBanner = "";
+        state.stage = stageId;
+        if (stageId !== "welcome") {
+          ensureTimerRunning();
+        }
+        saveState(state);
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function upsertParticipantRecord() {
+        const name = state.participant.name.trim();
+        if (!name) return;
+        const entry = {
+          name: name,
+          date: state.participant.date || new Date().toISOString().slice(0, 10),
+          preScore: state.pretest.submitted ? state.pretest.score : null,
+          preTotal: PRE_QUESTIONS.length,
+          postScore: state.posttest.submitted ? state.posttest.score : null,
+          postTotal: POST_QUESTIONS.length,
+          challengeAnswered: Object.keys(state.challenge.answers || {}).length,
+          challengeTotal: CHALLENGE_QUESTIONS.length,
+          parentMessagesCount: (state.parentMsg.sentLog || []).length,
+          surveySubmitted: Boolean(state.survey.submitted),
+          surveyOverall: state.survey.overall || 0,
+          followupSubmitted: Boolean(state.followup.submitted),
+          updatedAt: new Date().toLocaleString("ar-SA")
+        };
+        const idx = state.records.findIndex((r) => r.name === name && r.date === entry.date);
+        if (idx >= 0) {
+          state.records[idx] = entry;
+        } else {
+          state.records.push(entry);
+        }
+      }
+
+      function calcContentProgress() {
+        let done = 0;
+        if (state.contentTab === "intro") done = 25;
+        else if (state.contentTab === "steps10") done = 55;
+        else if (state.contentTab === "parent") done = 75;
+        else if (state.contentTab === "challenge") done = 90;
+        const chCount = Object.keys(state.challenge.answers || {}).length;
+        if (chCount === CHALLENGE_QUESTIONS.length) done = 100;
+        return done;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function downloadCertificatePng() {
+        const name = state.participant.name.trim() || "المتدربة الكريمة";
+        const dateStr = state.participant.date || new Date().toISOString().slice(0, 10);
+        const canvas = document.createElement("canvas");
+        canvas.width = 1600;
+        canvas.height = 1120;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#fffdf7";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = "#0f6b4a";
+        ctx.lineWidth = 10;
+        ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
+
+        ctx.strokeStyle = "#b8860b";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(68, 68, canvas.width - 136, canvas.height - 136);
+
+        ctx.textAlign = "center";
+        ctx.direction = "rtl";
+
+        ctx.fillStyle = "#8a6304";
+        ctx.font = "bold 28px Tahoma, Arial, sans-serif";
+        ctx.fillText("الثانوية الحادية والثلاثون – برنامج تطوير الأداء التعليمي", canvas.width / 2, 155);
+
+        ctx.fillStyle = "#094a33";
+        ctx.font = "bold 56px Tahoma, Arial, sans-serif";
+        ctx.fillText("شهادة إتمام وحضور ورشة عمل", canvas.width / 2, 245);
+
+        ctx.fillStyle = "#55685e";
+        ctx.font = "28px Tahoma, Arial, sans-serif";
+        ctx.fillText("تمنح هذه الشهادة بكل تقدير إلى:", canvas.width / 2, 330);
+
+        ctx.fillStyle = "#0f6b4a";
+        ctx.font = "bold 52px Tahoma, Arial, sans-serif";
+        ctx.fillText(name, canvas.width / 2, 415);
+
+        ctx.strokeStyle = "#d8c383";
+        ctx.setLineDash([10, 8]);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(420, 445);
+        ctx.lineTo(1180, 445);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#16221c";
+        ctx.font = "30px Tahoma, Arial, sans-serif";
+        ctx.fillText("نظير مشاركتها الفاعلة وإتمامها متطلبات الورشة التدريبية بعنوان:", canvas.width / 2, 520);
+
+        ctx.fillStyle = "#094a33";
+        ctx.font = "bold 40px Tahoma, Arial, sans-serif";
+        ctx.fillText("«تصحيحي بذكاء – من ورقة إلى قرار»", canvas.width / 2, 585);
+
+        ctx.fillStyle = "#55685e";
+        ctx.font = "26px Tahoma, Arial, sans-serif";
+        ctx.fillText("المدة التدريبية: 60 دقيقة  |  التاريخ: " + dateStr, canvas.width / 2, 650);
+
+        ctx.strokeStyle = "#eadcb0";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(160, 750);
+        ctx.lineTo(1440, 750);
+        ctx.stroke();
+
+        ctx.fillStyle = "#094a33";
+        ctx.font = "bold 28px Tahoma, Arial, sans-serif";
+        ctx.fillText("خلود الطلحي", 470, 825);
+        ctx.fillStyle = "#55685e";
+        ctx.font = "24px Tahoma, Arial, sans-serif";
+        ctx.fillText("مُيسّرة الورشة التدريبية", 470, 865);
+
+        ctx.fillStyle = "#094a33";
+        ctx.font = "bold 28px Tahoma, Arial, sans-serif";
+        ctx.fillText("عبير العبادي", 1130, 825);
+        ctx.fillStyle = "#55685e";
+        ctx.font = "24px Tahoma, Arial, sans-serif";
+        ctx.fillText("قائدة الثانوية الحادية والثلاثون", 1130, 865);
+
+        const dataUrl = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = "شهادة-تصحيحي-بذكاء-" + name.replace(/\s+/g, "-") + ".png";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setNotice("تم تنزيل الشهادة بصيغة صورة PNG بنجاح.");
+      }
+
+      function exportCsv() {
+        if (!state.records.length) {
+          setNotice("لا توجد بيانات متدربات لتصديرها حالياً.");
+          return;
+        }
+        const headers = [
+          "الاسم",
+          "التاريخ",
+          "القياس القبلي",
+          "القياس البعدي",
+          "الأسئلة التطبيقية المجابة",
+          "رسائل ولي الأمر",
+          "حالة الاستبيان",
+          "متوسط الرضا",
+          "حالة قياس الأثر"
+        ];
+        const rows = state.records.map((r) => [
+          r.name,
+          r.date,
+          r.preScore !== null ? r.preScore + "/" + r.preTotal : "لم يُنجز",
+          r.postScore !== null ? r.postScore + "/" + r.postTotal : "لم يُنجز",
+          r.challengeAnswered + "/" + r.challengeTotal,
+          r.parentMessagesCount,
+          r.surveySubmitted ? "مكتمل" : "غير مكتمل",
+          r.surveySubmitted ? r.surveyOverall : "-",
+          r.followupSubmitted ? "مكتمل" : "غير مكتمل"
+        ]);
+        const csvContent =
+          "﻿" +
+          [headers, ...rows]
+            .map((row) =>
+              row
+                .map((cell) => '"' + String(cell).replace(/"/g, '""') + '"')
+                .join(",")
+            )
+            .join("
+");
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "تقرير-ورشة-تصحيحي-بذكاء.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setNotice("تم تصدير ملف CSV بنجاح.");
+      }
+
+      function exportJsonBackup() {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          workshop: "تصحيحي بذكاء – من ورقة إلى قرار",
+          state: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], {
+          type: "application/json;charset=utf-8;"
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "نسخة-احتياطية-تصحيحي-بذكاء.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setNotice("تم حفظ النسخة الاحتياطية JSON بنجاح.");
+      }
+
+      function renderTopbar() {
+        const rem = getRemainingSeconds();
+        const urgentClass = rem <= 300 ? "urgent" : "";
+        return `
+          <header class="topbar no-print">
+            <div class="topbar-inner">
+              <div class="brand">
+                <div class="brand-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                </div>
+                <div>
+                  <p class="brand-title">تصحيحي بذكاء – من ورقة إلى قرار</p>
+                  <p class="brand-sub">الثانوية الحادية والثلاثون • مدة الورشة 60 دقيقة</p>
+                </div>
+              </div>
+              <div class="topbar-status">
+                ${state.participant.name ? `<span class="pill">المتدربة: ${escapeHtml(state.participant.name)}</span>` : ""}
+                <span id="live-timer-pill" class="pill timer ${urgentClass}">الوقت المتبقي: ${formatTimer(rem)}</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="open-trainer-btn">بوابة المدربة</button>
+              </div>
+            </div>
+          </header>
+        `;
+      }
+
+      function renderStepper() {
+        const activeIdx = STAGES.findIndex((s) => s.id === state.stage);
+        const pct = Math.round(((activeIdx + 1) / STAGES.length) * 100);
+        return `
+          <section class="stepper-wrap no-print" aria-label="مسار الورشة">
+            <div class="stepper-header">
+              <span>المرحلة ${activeIdx + 1} من ${STAGES.length}: ${STAGES[activeIdx].title}</span>
+              <span>نسبة المسار: ${pct}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="steps-strip">
+              ${STAGES.map((st, idx) => {
+                const allowed = canAccessStage(st.id);
+                const isActive = st.id === state.stage;
+                const isDone = state.completedStages.includes(st.id) && !isActive;
+                const cls = [
+                  "step-chip",
+                  isActive ? "active" : "",
+                  isDone ? "done" : "",
+                  !allowed ? "locked" : ""
+                ].join(" ").trim();
+                return `<button type="button" class="${cls}" data-step-id="${st.id}" ${!allowed ? "disabled" : ""}>${idx + 1}. ${st.title}</button>`;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderWelcome() {
+        return `
+          <div class="hero">
+            <span class="pill" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.25);">ورشة تدريبية تفاعلية عن بُعد • 60 دقيقة</span>
+            <h1>تصحيحي بذكاء – من ورقة إلى قرار</h1>
+            <p>رحلة تدريبية تطبيقية تهدف إلى تمكين المعلمات من توظيف التصحيح الذكي وتحليل النتائج وبناء الخطط العلاجية والإثرائية والتواصل الفعّال مع ولي الأمر لتحويل بيانات الأوراق المصححة إلى قرارات تعليمية دقيقة.</p>
+            <div class="hero-meta">
+              <div class="hero-box">
+                <span class="hero-box-label">مُيسّرة الورشة</span>
+                <span class="hero-box-val">خلود الطلحي</span>
+              </div>
+              <div class="hero-box">
+                <span class="hero-box-label">قائدة المدرسة</span>
+                <span class="hero-box-val">عبير العبادي</span>
+              </div>
+              <div class="hero-box">
+                <span class="hero-box-label">الجهة المستضيفة</span>
+                <span class="hero-box-val">الثانوية الحادية والثلاثون</span>
+              </div>
+              <div class="hero-box">
+                <span class="hero-box-label">الإطار الزمني</span>
+                <span class="hero-box-val">60 دقيقة (مراحل متسلسلة)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>مراحل الورشة التدريبية وخطة الزمن (60 دقيقة)</h2>
+            <p style="color:var(--muted);">يتم الانتقال عبر مراحل الورشة بشكل متسلسل لضمان بناء الفهم وتطبيق المهارات خطوة بخطوة.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المرحلة</th>
+                    <th>المحور الرئيسي</th>
+                    <th>المدة المقترحة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1–2</td><td>الترحيب وتسجيل الدخول بالاسم والتاريخ</td><td>5 دقائق</td></tr>
+                  <tr><td>3</td><td>القياس القبلي (5 أسئلة)</td><td>5 دقائق</td></tr>
+                  <tr><td>4</td><td>المحتوى التدريبي، الخطوات العشر، التواصل مع ولي الأمر، والتحدي التطبيقي</td><td>30 دقيقة</td></tr>
+                  <tr><td>5–6</td><td>القياس البعدي (5 أسئلة) واستبيان الرضا</td><td>10 دقائق</td></tr>
+                  <tr><td>7–9</td><td>الخاتمة، الشهادة الإلكترونية، ومتابعة قياس الأثر</td><td>10 دقائق</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="actions-row">
+              <span>جاهزة للبدء؟ ابدئي بتسجيل اسمك واختيار التاريخ.</span>
+              <button type="button" class="btn btn-primary" id="start-journey-btn">ابدئي الورشة الآن</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLogin() {
+        return `
+          <div class="card">
+            <h2>تسجيل دخول المتدربة</h2>
+            <p style="color:var(--muted);">أدخلي اسمك الكامل واختاري التاريخ للانطلاق إلى القياس القبلي ثم بقية مراحل الورشة.</p>
+            <form id="login-form">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="participant-name">اسم المتدربة</label>
+                  <input
+                    id="participant-name"
+                    type="text"
+                    class="form-control"
+                    placeholder="اكتبي اسمك هنا"
+                    value="${escapeHtml(state.participant.name)}"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="participant-date">تاريخ الجلسة التدريبية</label>
+                  <input
+                    id="participant-date"
+                    type="date"
+                    class="form-control"
+                    value="${escapeHtml(state.participant.date)}"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="actions-row">
+                <button type="button" class="btn btn-secondary" id="back-to-welcome-btn">العودة للترحيب</button>
+                <button type="submit" class="btn btn-primary">حفظ والانتقال للقياس القبلي</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderQuizStage(kind) {
+        const isPre = kind === "pre";
+        const questions = isPre ? PRE_QUESTIONS : POST_QUESTIONS;
+        const qState = isPre ? state.pretest : state.posttest;
+        const title = isPre ? "القياس القبلي" : "القياس البعدي";
+        const desc = isPre
+          ? "أجيبي عن الأسئلة الخمسة التالية (سؤال واحد في كل صفحة) لقياس معرفتك الأولية قبل استعراض المحتوى."
+          : "أجيبي عن الأسئلة الخمسة التالية لمقارنة تحصيلك بعد استكمال المحتوى والتحدي التطبيقي.";
+
+        if (qState.submitted) {
+          const pct = Math.round((qState.score / questions.length) * 100);
+          return `
+            <div class="card">
+              <h2>نتيجة ${title}</h2>
+              <div class="info-box" style="margin:14px 0;">
+                <h3>الدرجة المحققة: ${qState.score} من ${questions.length} (${pct}%)</h3>
+                <p style="margin:0;color:var(--muted);">
+                  ${isPre
+                    ? "تم اعتماد قياسك القبلي بنجاح. يمكنك الآن الانتقال إلى المحتوى التدريبي والتطبيق العملي."
+                    : "تم اعتماد قياسك البعدي بنجاح. يمكنك الآن الانتقال إلى استبيان الرضا."}
+                </p>
+              </div>
+              ${!isPre && state.pretest.submitted ? `
+                <div class="grid-2" style="margin-bottom:16px;">
+                  <div class="info-box">
+                    <h4>القياس القبلي</h4>
+                    <strong>${state.pretest.score} / ${PRE_QUESTIONS.length}</strong>
+                  </div>
+                  <div class="info-box">
+                    <h4>القياس البعدي</h4>
+                    <strong>${qState.score} / ${POST_QUESTIONS.length}</strong>
+                  </div>
+                </div>
+              ` : ""}
+              <div class="actions-row">
+                ${isPre
+                  ? `<button type="button" class="btn btn-primary" id="go-content-from-pre-btn">الانتقال إلى المحتوى التدريبي</button>`
+                  : `<button type="button" class="btn btn-primary" id="go-survey-from-post-btn">الانتقال إلى استبيان الرضا</button>`
+                }
+              </div>
+            </div>
+          `;
+        }
+
+        const idx = Math.min(Math.max(0, qState.index), questions.length - 1);
+        const item = questions[idx];
+        const chosen = qState.answers[idx];
+
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <h2 style="margin:0;">${title}</h2>
+              <span class="pill">السؤال ${idx + 1} من ${questions.length}</span>
+            </div>
+            <p style="color:var(--muted);margin-top:0;">${desc}</p>
+
+            <div class="info-box" style="margin-bottom:14px;">
+              <h3 style="margin:0;">${escapeHtml(item.q)}</h3>
+            </div>
+
+            <div class="option-list">
+              ${item.options.map((opt, oIdx) => {
+                const isSel = chosen === oIdx;
+                return `
+                  <button type="button" class="option-btn ${isSel ? "selected" : ""}" data-quiz-kind="${kind}" data-opt-idx="${oIdx}">
+                    <span>${escapeHtml(opt)}</span>
+                    <span>${isSel ? "✓ مختار" : ""}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="actions-row">
+              <button type="button" class="btn btn-secondary" id="quiz-prev-btn" ${idx === 0 ? "disabled" : ""}>السؤال السابق</button>
+              ${idx < questions.length - 1
+                ? `<button type="button" class="btn btn-primary" id="quiz-next-btn" ${chosen === undefined ? "disabled" : ""}>السؤال التالي</button>`
+                : `<button type="button" class="btn btn-primary" id="quiz-submit-btn" ${qState.answers.length < questions.length || qState.answers.some((a) => a === undefined) ? "disabled" : ""}>اعتماد ${title}</button>`
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      function renderContentIntro() {
+        return `
+          <div>
+            <h3>المقدمة والتحديات الخمسة والأهداف السبعة</h3>
+            <p style="color:var(--muted);">يهدف هذا المحور إلى ربط واقع التصحيح اليومي بالقرار التعليمي، ومعالجة التحديات الشائعة في المتابعة والتقويم.</p>
+
+            <div class="info-box" style="margin-bottom:16px;">
+              <h4>التحديات الخمسة في مسار التصحيح والمتابعة</h4>
+              <ul style="margin:6px 0 0;padding-right:20px;">
+                <li>استهلاك وقت طويل في التصحيح اليدوي وتجميع الدرجات قبل الاستفادة منها تعليمياً.</li>
+                <li>صعوبة رصد الفجوات المهارية الدقيقة لكل طالبة بمجرد النظر إلى الدرجة الإجمالية.</li>
+                <li>تأخر بناء الخطط العلاجية والإثرائية المرتبطة بنتائج الاختبار الفعلية.</li>
+                <li>الحاجة إلى آلية واضحة وميسّرة لإشراك ولي الأمر وإطلاعه على ورقة الطالبة المصححة.</li>
+                <li>صعوبة متابعة أثر التدخلات العلاجية عبر مقارنة موضوعية بين القياس القبلي والبعدي.</li>
+              </ul>
+            </div>
+
+            <div class="info-box" style="margin-bottom:16px;">
+              <h4>الأهداف السبعة للورشة التدريبية</h4>
+              <ol style="margin:6px 0 0;padding-right:22px;">
+                <li>تعزيز وعي المعلمة بأهمية التحول من التصحيح التقليدي إلى التصحيح الذكي.</li>
+                <li>توضيح خطوات استخدام التطبيق وفق الضوابط المهنية والتعليمية الصحيحة.</li>
+                <li>تمكين المعلمة من قراءة مؤشرات النتائج وتحليل الأسئلة لاستخلاص الدلالات.</li>
+                <li>تفعيل أدوات الرصد والتوثيق وتصدير التقارير والملفات الداعمة للقرار.</li>
+                <li>تعزيز التواصل الفعّال مع ولي الأمر عبر إتاحة الورقة المصححة وخطوات الدعم.</li>
+                <li>تصميم خطط علاجية وإثرائية مستندة إلى إتقان المهارات لدى الطالبات.</li>
+                <li>ترسيخ ثقافة قياس الأثر ومتابعة التحسن الفعلي بعد تطبيق خطط المعالجة.</li>
+              </ol>
+            </div>
+
+            <div class="info-box">
+              <h4>التعريف بتطبيق تصحيحي وضوابط الاستخدام</h4>
+              <p style="margin:0 0 8px;">رابط المنصة التعريفي: <a href="https://t.tahdiri.com/" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">https://t.tahdiri.com/</a></p>
+              <ul style="margin:0;padding-right:20px;">
+                <li>مراعاة وضوح التصوير وتطابق عدد الصفحات المحددة لكل طالبة مع الأوراق الفعلية.</li>
+                <li>مراجعة مفتاح الإجابة والدرجات قبل الاعتماد أو الإرسال أو الرصد في الأنظمة.</li>
+                <li>استخدام التقارير والمؤشرات كأداة تشخيصية داعمة لقرار المعلمة التربوي.</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderContentSteps10() {
+        return `
+          <div>
+            <h3>الخطوات العشر التوضيحية في التطبيق</h3>
+            <p style="color:var(--muted);">شرح تفصيلي لكل خطوة من الخطوات العشر اعتماداً على شاشات وبيانات التطبيق.</p>
+            ${STEPS_10.map((st) => `
+              <div class="step10-card">
+                <div class="step10-header">
+                  <span class="step10-badge">الخطوة ${st.num} من 10</span>
+                  <strong style="font-size:1.02rem;color:var(--primary-dark);">${escapeHtml(st.title)}</strong>
+                </div>
+                <p style="margin:0;color:var(--text);">${escapeHtml(st.summary)}</p>
+                <ul class="detail-points">
+                  ${st.details.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
+                </ul>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      function renderContentParent() {
+        const pm = state.parentMsg;
+        return `
+          <div>
+            <h3>التواصل مع ولي الأمر وإرسال ورقة اختبار الطالبة</h3>
+            <p style="color:var(--muted);">صمّمي رسالة واضحة لولي الأمر تتضمن نتيجة الطالبة وملاحظة المهارة مع إرفاق الورقة المصححة لتعزيز المتابعة المنزلية.</p>
+
+            <form id="parent-msg-form" class="info-box" style="margin-bottom:16px;">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="pm-student">اسم الطالبة</label>
+                  <input id="pm-student" type="text" class="form-control" placeholder="مثال: طالبة الصف الثاني" value="${escapeHtml(pm.studentName)}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pm-score">النتيجة أو الدرجة</label>
+                  <input id="pm-score" type="text" class="form-control" placeholder="مثال: 8 من 10" value="${escapeHtml(pm.scoreText)}" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pm-skill">ملاحظة المهارة وخطة الدعم المقترحة</label>
+                <textarea id="pm-skill" rows="2" class="form-control" placeholder="مثال: أتقنت تحليل الحدوديات وتحتاج إلى مراجعة إضافية في حل المعادلات">${escapeHtml(pm.skillNote)}</textarea>
+              </div>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label style="display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;">
+                  <input id="pm-sheet" type="checkbox" ${pm.includeSheet ? "checked" : ""} />
+                  <span>إرفاق ورقة اختبار الطالبة المصححة ضمن المشاركة مع ولي الأمر</span>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">تسجيل وإرسال الرسالة</button>
+            </form>
+
+            ${pm.sentLog && pm.sentLog.length ? `
+              <div class="info-box">
+                <h4>سجل الرسائل المُعدّة (${pm.sentLog.length})</h4>
+                ${pm.sentLog.slice().reverse().map((m) => `
+                  <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:8px;">
+                    <div style="font-size:0.8rem;color:var(--muted);margin-bottom:4px;">${escapeHtml(m.time)} • ${m.includeSheet ? "مرفق ورقة الاختبار المصححة" : "بدون إرفاق ورقة"}</div>
+                    <p style="margin:0;font-size:0.92rem;">${escapeHtml(m.text)}</p>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      function renderContentChallenge() {
+        const answeredCount = Object.keys(state.challenge.answers || {}).length;
+        return `
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <h3 style="margin:0;">التحدي التطبيقي: من الورقة إلى القرار</h3>
+              <span class="pill">تمت الإجابة عن ${answeredCount} من ${CHALLENGE_QUESTIONS.length}</span>
+            </div>
+            <p style="color:var(--muted);">اختاري الخيار الصحيح لكل موقف تطبيقي لتظهر لكِ النتيجة الفورية والتغذية الراجعة مباشرة.</p>
+
+            ${CHALLENGE_QUESTIONS.map((cq) => {
+              const pickedIdx = state.challenge.answers[cq.id];
+              const hasPicked = pickedIdx !== undefined;
+              const pickedOption = hasPicked ? cq.options[pickedIdx] : null;
+              const isRight = pickedOption ? Boolean(pickedOption.correct) : false;
+
+              return `
+                <div class="step10-card">
+                  <div class="step10-badge" style="margin-bottom:8px;">${escapeHtml(cq.title)}</div>
+                  <p style="margin:0 0 8px;color:var(--muted);font-size:0.92rem;">${escapeHtml(cq.scenario)}</p>
+                  <h4 style="margin:0 0 10px;color:var(--primary-dark);">${escapeHtml(cq.question)}</h4>
+
+                  <div class="option-list" style="margin:8px 0;">
+                    ${cq.options.map((op, idx) => {
+                      let extraCls = "";
+                      let tag = "";
+                      if (hasPicked && pickedIdx === idx) {
+                        if (op.correct) {
+                          extraCls = "correct-picked";
+                          tag = "✓ إجابة صحيحة";
+                        } else {
+                          extraCls = "wrong-picked";
+                          tag = "✕ إجابة خاطئة";
+                        }
+                      }
+                      return `
+                        <button type="button" class="option-btn ${extraCls}" data-ch-id="${cq.id}" data-ch-opt="${idx}">
+                          <span>${escapeHtml(op.text)}</span>
+                          <span>${tag}</span>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+
+                  ${hasPicked ? `
+                    <div class="feedback-box ${isRight ? "ok" : "err"}">
+                      <strong>${isRight ? "إجابة صحيحة" : "إجابة خاطئة"}:</strong>
+                      ${isRight
+                        ? " " + escapeHtml(cq.feedback)
+                        : " هذا الخيار غير صحيح، جرّبي اختيار الخيار الصحيح الآخر للتحقق من القرار التربوي المناسب."}
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      function renderContentStage() {
+        const pct = calcContentProgress();
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+              <h2 style="margin:0;">المحتوى التدريبي والتطبيق العملي</h2>
+              <span class="pill">إنجاز المحتوى والتحدي: ${pct}%</span>
+            </div>
+
+            <div class="subtabs no-print">
+              <button type="button" class="subtab-btn ${state.contentTab === "intro" ? "active" : ""}" data-ctab="intro">المقدمة والأهداف والتطبيق</button>
+              <button type="button" class="subtab-btn ${state.contentTab === "steps10" ? "active" : ""}" data-ctab="steps10">الخطوات العشر (10)</button>
+              <button type="button" class="subtab-btn ${state.contentTab === "parent" ? "active" : ""}" data-ctab="parent">التواصل مع ولي الأمر</button>
+              <button type="button" class="subtab-btn ${state.contentTab === "challenge" ? "active" : ""}" data-ctab="challenge">التحدي التطبيقي</button>
+            </div>
+
+            ${state.contentTab === "intro" ? renderContentIntro() : ""}
+            ${state.contentTab === "steps10" ? renderContentSteps10() : ""}
+            ${state.contentTab === "parent" ? renderContentParent() : ""}
+            ${state.contentTab === "challenge" ? renderContentChallenge() : ""}
+
+            <div class="actions-row">
+              <button type="button" class="btn btn-secondary" id="back-to-pre-btn">العودة للقياس القبلي</button>
+              <button type="button" class="btn btn-primary" id="go-posttest-btn">الانتقال إلى القياس البعدي</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderRatingRow(id, label, currentVal) {
+        return `
+          <div class="form-group">
+            <label class="form-label">${label}</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${[1, 2, 3, 4, 5].map((n) => `
+                <button
+                  type="button"
+                  class="btn btn-sm ${currentVal === n ? "btn-primary" : "btn-secondary"}"
+                  data-survey-field="${id}"
+                  data-survey-val="${n}"
+                >${n}</button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSurvey() {
+        const s = state.survey;
+        const complete = s.clarity > 0 && s.applicability > 0 && s.benefit > 0 && s.organization > 0 && s.overall > 0;
+        return `
+          <div class="card">
+            <h2>استبيان رضا المتدربات</h2>
+            <p style="color:var(--muted);">قيّمي محاور الورشة بمقياس من 1 (الأقل) إلى 5 (الأعلى) لإصدار الشهادة والانتقال للخطوات الختامية.</p>
+
+            <form id="survey-form">
+              ${renderRatingRow("clarity", "1. وضوح العرض والخطوات التطبيقية", s.clarity)}
+              ${renderRatingRow("applicability", "2. قابلية تطبيق المهارات في الميدان التعليمي", s.applicability)}
+              ${renderRatingRow("benefit", "3. الفائدة في تحليل النتائج وبناء الخطط والتواصل مع ولي الأمر", s.benefit)}
+              ${renderRatingRow("organization", "4. تنظيم الورشة وتسلسل أنشطتها ضمن الزمن المحدد", s.organization)}
+              ${renderRatingRow("overall", "5. التقييم العام للورشة التدريبية", s.overall)}
+
+              <div class="form-group">
+                <label class="form-label" for="survey-notes">مقترحات أو ملاحظات إضافية (اختياري)</label>
+                <textarea id="survey-notes" rows="3" class="form-control" placeholder="اكتبي ملاحظاتك هنا...">${escapeHtml(s.notes)}</textarea>
+              </div>
+
+              <div class="actions-row">
+                <button type="button" class="btn btn-secondary" id="back-to-post-btn">العودة للقياس البعدي</button>
+                <button type="submit" class="btn btn-primary" ${!complete ? "disabled" : ""}>اعتماد الاستبيان وإصدار الشهادة</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderOutro() {
+        return `
+          <div class="card">
+            <h2>خاتمة الورشة</h2>
+            <p>نشكر لكِ تفاعلكِ وحرصكِ على تطوير أدوات التقويم والمتابعة. إن تحويل ورقة الاختبار المصححة إلى قرار تعليمي وعلاجي وتواصلي مدروس هو ما يصنع أثراً مستداماً في نواتج التعلم.</p>
+
+            <div class="info-box" style="background:var(--accent-soft);border-color:#ebd28a;margin:16px 0;">
+              <h3 style="color:#8a6304;margin-bottom:6px;">بطاقة ختامية: «من ورقة إلى قرار»</h3>
+              <p style="margin:0;">صحّح بذكاء، واقرأ المؤشرات بوعي، وابنِ خطتك بدقة، وتواصل بشفافية، وقِس الأثر باستمرار.</p>
+            </div>
+
+            <div class="actions-row">
+              <button type="button" class="btn btn-secondary" id="back-to-survey-btn">العودة للاستبيان</button>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="button" class="btn btn-gold" id="go-cert-from-outro-btn">عرض الشهادة الإلكترونية</button>
+                <button type="button" class="btn btn-primary" id="go-followup-from-outro-btn">متابعة قياس الأثر</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCertificate() {
+        const name = state.participant.name.trim() || "المتدربة الكريمة";
+        const dateStr = state.participant.date || new Date().toISOString().slice(0, 10);
+        return `
+          <div class="card">
+            <div class="certificate-frame">
+              <span class="certificate-ribbon">الثانوية الحادية والثلاثون</span>
+              <h2 style="margin:6px 0;color:var(--primary-dark);font-size:1.65rem;">شهادة إتمام وحضور ورشة عمل</h2>
+              <p style="margin:8px 0 0;color:var(--muted);">تمنح هذه الشهادة إلى</p>
+              <div class="certificate-name">${escapeHtml(name)}</div>
+              <p style="margin:8px auto 0;max-width:640px;font-size:1.02rem;">
+                تقديراً لإتمامها متطلبات الورشة التدريبية التفاعلية
+                <strong>«تصحيحي بذكاء – من ورقة إلى قرار»</strong>
+                بمدة تدريبية قدرها <strong>60 دقيقة</strong> بتاريخ <strong>${escapeHtml(dateStr)}</strong>.
+              </p>
+
+              <div class="certificate-sigs">
+                <div class="sig-box">
+                  <strong>خلود الطلحي</strong>
+                  <span>مُيسّرة الورشة التدريبية</span>
+                </div>
+                <div class="sig-box">
+                  <strong>عبير العبادي</strong>
+                  <span>قائدة الثانوية الحادية والثلاثون</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions-row no-print">
+              <button type="button" class="btn btn-secondary" id="back-to-outro-btn">العودة للخاتمة</button>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="button" class="btn btn-gold" id="download-cert-png-btn">حفظ الشهادة كصورة (PNG)</button>
+                <button type="button" class="btn btn-primary" id="print-cert-pdf-btn">طباعة / حفظ PDF</button>
+                <button type="button" class="btn btn-secondary" id="go-followup-from-cert-btn">قياس الأثر بعد التطبيق</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderFollowup() {
+        const f = state.followup;
+        return `
+          <div class="card">
+            <h2>متابعة قياس الأثر بعد التطبيق</h2>
+            <p style="color:var(--muted);">توثيق خطوات التطبيق الميداني ومتابعة الأثر على أداء الطالبات بعد الورشة.</p>
+
+            <form id="followup-form">
+              <div class="form-group">
+                <label class="form-label" for="fu-applied">كيف تم تطبيق خطوات الورشة في الحصة أو التقويم؟</label>
+                <select id="fu-applied" class="form-control" required>
+                  <option value="">اختاري مستوى التطبيق</option>
+                  <option value="تطبيق كامل مع خطة علاجية وإثرائية" ${f.appliedPlan === "تطبيق كامل مع خطة علاجية وإثرائية" ? "selected" : ""}>تطبيق كامل مع خطة علاجية وإثرائية</option>
+                  <option value="تطبيق التصحيح والتحليل والتواصل مع ولي الأمر" ${f.appliedPlan === "تطبيق التصحيح والتحليل والتواصل مع ولي الأمر" ? "selected" : ""}>تطبيق التصحيح والتحليل والتواصل مع ولي الأمر</option>
+                  <option value="بدء التطبيق وجارٍ استكمال خطة المتابعة" ${f.appliedPlan === "بدء التطبيق وجارٍ استكمال خطة المتابعة" ? "selected" : ""}>بدء التطبيق وجارٍ استكمال خطة المتابعة</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fu-impact">الأثر الملحوظ على تحسن الطالبات</label>
+                <select id="fu-impact" class="form-control" required>
+                  <option value="">اختاري مستوى الأثر</option>
+                  <option value="تحسن واضح وملموس في المهارات المستهدفة" ${f.impactLevel === "تحسن واضح وملموس في المهارات المستهدفة" ? "selected" : ""}>تحسن واضح وملموس في المهارات المستهدفة</option>
+                  <option value="تحسن تدريجي مع استمرار المتابعة" ${f.impactLevel === "تحسن تدريجي مع استمرار المتابعة" ? "selected" : ""}>تحسن تدريجي مع استمرار المتابعة</option>
+                  <option value="بداية رصد الفروق وتحديد المعالجات" ${f.impactLevel === "بداية رصد الفروق وتحديد المعالجات" ? "selected" : ""}>بداية رصد الفروق وتحديد المعالجات</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fu-reflection">أبرز الملاحظات أو الشواهد الميدانية</label>
+                <textarea id="fu-reflection" rows="3" class="form-control" placeholder="اكتبي ملاحظاتك حول الأثر والتحسن...">${escapeHtml(f.reflection)}</textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fu-next">القرار أو الخطوة القادمة</label>
+                <input id="fu-next" type="text" class="form-control" placeholder="مثال: تنفيذ قياس بعدي للمهارات العلاجية خلال أسبوعين" value="${escapeHtml(f.nextAction)}" />
+              </div>
+
+              ${f.submitted ? `
+                <div class="feedback-box ok" style="margin-bottom:14px;">
+                  تم حفظ بيانات متابعة قياس الأثر بنجاح.
+                </div>
+              ` : ""}
+
+              <div class="actions-row">
+                <button type="button" class="btn btn-secondary" id="back-to-cert-btn">العودة للشهادة</button>
+                <button type="submit" class="btn btn-primary">حفظ متابعة قياس الأثر</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderTrainerModal() {
+        if (!trainerModalOpen) return "";
+
+        if (!trainerUnlocked) {
+          return `
+            <div class="modal-backdrop" id="trainer-backdrop">
+              <div class="modal-card" id="trainer-card">
+                <h3 style="margin:0 0 8px;color:var(--primary-dark);">دخول بوابة المدربة</h3>
+                <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">أدخلي الرقم السري للوصول إلى لوحة المتابعة والتقارير.</p>
+                <form id="trainer-auth-form">
+                  <div class="form-group">
+                    <label class="form-label" for="trainer-pass-input">الرقم السري</label>
+                    <input
+                      id="trainer-pass-input"
+                      type="password"
+                      class="form-control"
+                      placeholder="أدخلي الرقم السري"
+                      value="${escapeHtml(trainerPassInput)}"
+                      autofocus
+                    />
+                  </div>
+                  ${trainerError ? `<div class="feedback-box err" style="margin-bottom:12px;">${escapeHtml(trainerError)}</div>` : ""}
+                  <div style="display:flex;justify-content:flex-end;gap:10px;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="close-trainer-btn">إغلاق</button>
+                    <button type="submit" class="btn btn-primary btn-sm">دخول</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          `;
+        }
+
+        const totalRec = state.records.length;
+        const completedSurveys = state.records.filter((r) => r.surveySubmitted).length;
+        const completedFollowups = state.records.filter((r) => r.followupSubmitted).length;
+
+        return `
+          <div class="modal-backdrop" id="trainer-backdrop">
+            <div class="modal-card" id="trainer-card" style="max-width:860px;max-height:90vh;overflow-y:auto;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <div>
+                  <h3 style="margin:0;color:var(--primary-dark);">لوحة تحكم المدربة</h3>
+                  <p style="margin:0;font-size:0.84rem;color:var(--muted);">متابعة الإحصائيات والتصدير وإدارة الرقم السري</p>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="lock-trainer-btn">قفل البوابة</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="close-trainer-btn">إغلاق</button>
+                </div>
+              </div>
+
+              <div class="subtabs">
+                <button type="button" class="subtab-btn ${activeTrainerTab === "overview" ? "active" : ""}" data-ttab="overview">الإحصائيات والسجلات</button>
+                <button type="button" class="subtab-btn ${activeTrainerTab === "export" ? "active" : ""}" data-ttab="export">التصدير والنسخ الاحتياطي</button>
+                <button type="button" class="subtab-btn ${activeTrainerTab === "security" ? "active" : ""}" data-ttab="security">الرقم السري وإدارة البيانات</button>
+              </div>
+
+              ${activeTrainerTab === "overview" ? `
+                <div class="grid-3" style="margin-bottom:16px;">
+                  <div class="info-box">
+                    <span style="font-size:0.82rem;color:var(--muted);">عدد السجلات</span>
+                    <div style="font-size:1.4rem;font-weight:800;color:var(--primary-dark);">${totalRec}</div>
+                  </div>
+                  <div class="info-box">
+                    <span style="font-size:0.82rem;color:var(--muted);">الاستبيانات المكتملة</span>
+                    <div style="font-size:1.4rem;font-weight:800;color:var(--primary-dark);">${completedSurveys}</div>
+                  </div>
+                  <div class="info-box">
+                    <span style="font-size:0.82rem;color:var(--muted);">متابعات قياس الأثر</span>
+                    <div style="font-size:1.4rem;font-weight:800;color:var(--primary-dark);">${completedFollowups}</div>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>الاسم</th>
+                        <th>التاريخ</th>
+                        <th>القبلي</th>
+                        <th>البعدي</th>
+                        <th>التحدي</th>
+                        <th>الاستبيان</th>
+                        <th>قياس الأثر</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${totalRec ? state.records.map((r) => `
+                        <tr>
+                          <td>${escapeHtml(r.name)}</td>
+                          <td>${escapeHtml(r.date)}</td>
+                          <td>${r.preScore !== null ? r.preScore + "/" + r.preTotal : "-"}</td>
+                          <td>${r.postScore !== null ? r.postScore + "/" + r.postTotal : "-"}</td>
+                          <td>${r.challengeAnswered}/${r.challengeTotal}</td>
+                          <td>${r.surveySubmitted ? r.surveyOverall + "/5" : "لم يكتمل"}</td>
+                          <td>${r.followupSubmitted ? "مكتمل" : "لم يكتمل"}</td>
+                        </tr>
+                      `).join("") : `
+                        <tr><td colspan="7" style="text-align:center;color:var(--muted);">لا توجد سجلات محفوظة بعد.</td></tr>
+                      `}
+                    </tbody>
+                  </table>
+                </div>
+              ` : ""}
+
+              ${activeTrainerTab === "export" ? `
+                <div class="grid-3">
+                  <div class="info-box">
+                    <h4>تصدير CSV / Excel</h4>
+                    <p style="font-size:0.86rem;color:var(--muted);">تنزيل جدول بيانات المتدربات والدرجات بصيغة CSV.</p>
+                    <button type="button" class="btn btn-primary btn-sm" id="trainer-export-csv">تصدير CSV</button>
+                  </div>
+                  <div class="info-box">
+                    <h4>طباعة التقرير</h4>
+                    <p style="font-size:0.86rem;color:var(--muted);">فتح نافذة الطباعة أو حفظ التقرير كـ PDF.</p>
+                    <button type="button" class="btn btn-secondary btn-sm" id="trainer-print-btn">طباعة التقرير</button>
+                  </div>
+                  <div class="info-box">
+                    <h4>نسخة احتياطية JSON</h4>
+                    <p style="font-size:0.86rem;color:var(--muted);">حفظ نسخة كاملة من بيانات الجلسة بصيغة JSON.</p>
+                    <button type="button" class="btn btn-gold btn-sm" id="trainer-export-json">تنزيل JSON</button>
+                  </div>
+                </div>
+              ` : ""}
+
+              ${activeTrainerTab === "security" ? `
+                <div class="info-box" style="margin-bottom:16px;">
+                  <h4>تغيير الرقم السري لبوابة المدربة</h4>
+                  <form id="change-pass-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
+                    <div style="flex:1;min-width:200px;">
+                      <label class="form-label" for="new-pass-input">الرقم السري الجديد</label>
+                      <input id="new-pass-input" type="text" class="form-control" placeholder="أدخلي الرقم السري الجديد" value="${escapeHtml(newPassInput)}" />
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">حفظ الرقم السري</button>
+                  </form>
+                  ${passNotice ? `<div class="feedback-box ok" style="margin-top:10px;">${escapeHtml(passNotice)}</div>` : ""}
+                </div>
+
+                <div class="info-box">
+                  <h4>إعادة ضبط بيانات المنصة المحلية</h4>
+                  <p style="font-size:0.86rem;color:var(--muted);">يمكن مسح البيانات المحفوظة محلياً عند الحاجة لبدء جلسة جديدة.</p>
+                  <button type="button" class="btn btn-danger-outline btn-sm" id="reset-all-data-btn">مسح كافة البيانات المحلية</button>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStageBody() {
+        switch (state.stage) {
+          case "welcome":
+            return renderWelcome();
+          case "login":
+            return renderLogin();
+          case "pretest":
+            return renderQuizStage("pre");
+          case "content":
+            return renderContentStage();
+          case "posttest":
+            return renderQuizStage("post");
+          case "survey":
+            return renderSurvey();
+          case "outro":
+            return renderOutro();
+          case "certificate":
+            return renderCertificate();
+          case "followup":
+            return renderFollowup();
+          default:
+            return renderWelcome();
+        }
+      }
+
+      function render() {
+        const root = document.getElementById("app");
+        if (!root) return;
+
+        root.innerHTML = `
+          ${renderTopbar()}
+          <main class="container">
+            ${renderStepper()}
+            ${noticeBanner ? `
+              <div class="feedback-box ok no-print" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                <span>${escapeHtml(noticeBanner)}</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="dismiss-notice-btn">إغلاق</button>
+              </div>
+            ` : ""}
+            ${renderStageBody()}
+          </main>
+          ${renderTrainerModal()}
+        `;
+
+        bindEvents();
+      }
+
+      function bindEvents() {
+        const dismissBtn = document.getElementById("dismiss-notice-btn");
+        if (dismissBtn) {
+          dismissBtn.onclick = () => {
+            noticeBanner = "";
+            render();
+          };
+        }
+
+        document.querySelectorAll("[data-step-id]").forEach((el) => {
+          el.onclick = () => {
+            const target = el.getAttribute("data-step-id");
+            if (target) goToStage(target);
+          };
+        });
+
+        const startBtn = document.getElementById("start-journey-btn");
+        if (startBtn) {
+          startBtn.onclick = () => {
+            markStageDone("welcome");
+            goToStage("login");
+          };
+        }
+
+        const backWelcomeBtn = document.getElementById("back-to-welcome-btn");
+        if (backWelcomeBtn) {
+          backWelcomeBtn.onclick = () => goToStage("welcome");
+        }
+
+        const loginForm = document.getElementById("login-form");
+        if (loginForm) {
+          loginForm.onsubmit = (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById("participant-name");
+            const dateInput = document.getElementById("participant-date");
+            const nm = (nameInput ? nameInput.value : "").trim();
+            const dt = (dateInput ? dateInput.value : "").trim() || new Date().toISOString().slice(0, 10);
+            if (!nm) {
+              setNotice("يرجى إدخال الاسم للمتابعة.");
+              return;
+            }
+            state.participant.name = nm;
+            state.participant.date = dt;
+            markStageDone("login");
+            upsertParticipantRecord();
+            saveState(state);
+            goToStage("pretest");
+          };
+        }
+
+        document.querySelectorAll("[data-quiz-kind]").forEach((btn) => {
+          btn.onclick = () => {
+            const kind = btn.getAttribute("data-quiz-kind");
+            const optIdx = Number(btn.getAttribute("data-opt-idx"));
+            const qState = kind === "pre" ? state.pretest : state.posttest;
+            qState.answers[qState.index] = optIdx;
+            saveState(state);
+            render();
+          };
+        });
+
+        const quizPrevBtn = document.getElementById("quiz-prev-btn");
+        if (quizPrevBtn) {
+          quizPrevBtn.onclick = () => {
+            const qState = state.stage === "pretest" ? state.pretest : state.posttest;
+            if (qState.index > 0) {
+              qState.index -= 1;
+              saveState(state);
+              render();
+            }
+          };
+        }
+
+        const quizNextBtn = document.getElementById("quiz-next-btn");
+        if (quizNextBtn) {
+          quizNextBtn.onclick = () => {
+            const isPre = state.stage === "pretest";
+            const qState = isPre ? state.pretest : state.posttest;
+            const total = isPre ? PRE_QUESTIONS.length : POST_QUESTIONS.length;
+            if (qState.index < total - 1) {
+              qState.index += 1;
+              saveState(state);
+              render();
+            }
+          };
+        }
+
+        const quizSubmitBtn = document.getElementById("quiz-submit-btn");
+        if (quizSubmitBtn) {
+          quizSubmitBtn.onclick = () => {
+            const isPre = state.stage === "pretest";
+            const questions = isPre ? PRE_QUESTIONS : POST_QUESTIONS;
+            const qState = isPre ? state.pretest : state.posttest;
+            let score = 0;
+            questions.forEach((q, idx) => {
+              if (qState.answers[idx] === q.correct) {
+                score += 1;
+              }
+            });
+            qState.score = score;
+            qState.submitted = true;
+            markStageDone(state.stage);
+            upsertParticipantRecord();
+            saveState(state);
+            render();
+          };
+        }
+
+        const goContentFromPre = document.getElementById("go-content-from-pre-btn");
+        if (goContentFromPre) {
+          goContentFromPre.onclick = () => goToStage("content");
+        }
+
+        const goSurveyFromPost = document.getElementById("go-survey-from-post-btn");
+        if (goSurveyFromPost) {
+          goSurveyFromPost.onclick = () => goToStage("survey");
+        }
+
+        document.querySelectorAll("[data-ctab]").forEach((btn) => {
+          btn.onclick = () => {
+            state.contentTab = btn.getAttribute("data-ctab") || "intro";
+            saveState(state);
+            render();
+          };
+        });
+
+        const parentForm = document.getElementById("parent-msg-form");
+        if (parentForm) {
+          parentForm.onsubmit = (e) => {
+            e.preventDefault();
+            const stName = (document.getElementById("pm-student")?.value || "").trim() || "الطالبة";
+            const scText = (document.getElementById("pm-score")?.value || "").trim() || "تم التصحيح";
+            const skNote = (document.getElementById("pm-skill")?.value || "").trim() || "متابعة المهارات المستهدفة";
+            const incSheet = Boolean(document.getElementById("pm-sheet")?.checked);
+
+            state.parentMsg.studentName = stName;
+            state.parentMsg.scoreText = scText;
+            state.parentMsg.skillNote = skNote;
+            state.parentMsg.includeSheet = incSheet;
+
+            const composed = `ولي أمر الطالبة (${stName}): نفيدكم بنتيجة الاختبار (${scText}). ملاحظة المتابعة: ${skNote}${incSheet ? " — تم إرفاق الورقة المصححة للاطلاع." : ""}`;
+            state.parentMsg.sentLog.push({
+              time: new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" }),
+              includeSheet: incSheet,
+              text: composed
+            });
+            upsertParticipantRecord();
+            saveState(state);
+            setNotice("تم إعداد وتسجيل رسالة التواصل مع ولي الأمر بنجاح.");
+          };
+        }
+
+        document.querySelectorAll("[data-ch-id]").forEach((btn) => {
+          btn.onclick = () => {
+            const chId = btn.getAttribute("data-ch-id");
+            const optIdx = Number(btn.getAttribute("data-ch-opt"));
+            if (!chId) return;
+            state.challenge.answers[chId] = optIdx;
+            upsertParticipantRecord();
+            saveState(state);
+            render();
+          };
+        });
+
+        const backToPreBtn = document.getElementById("back-to-pre-btn");
+        if (backToPreBtn) {
+          backToPreBtn.onclick = () => goToStage("pretest");
+        }
+
+        const goPosttestBtn = document.getElementById("go-posttest-btn");
+        if (goPosttestBtn) {
+          goPosttestBtn.onclick = () => {
+            markStageDone("content");
+            saveState(state);
+            goToStage("posttest");
+          };
+        }
+
+        document.querySelectorAll("[data-survey-field]").forEach((btn) => {
+          btn.onclick = () => {
+            const field = btn.getAttribute("data-survey-field");
+            const val = Number(btn.getAttribute("data-survey-val"));
+            if (field && state.survey[field] !== undefined) {
+              state.survey[field] = val;
+              saveState(state);
+              render();
+            }
+          };
+        });
+
+        const backToPostBtn = document.getElementById("back-to-post-btn");
+        if (backToPostBtn) {
+          backToPostBtn.onclick = () => goToStage("posttest");
+        }
+
+        const surveyForm = document.getElementById("survey-form");
+        if (surveyForm) {
+          surveyForm.onsubmit = (e) => {
+            e.preventDefault();
+            const notesVal = document.getElementById("survey-notes")?.value || "";
+            state.survey.notes = notesVal.trim();
+            state.survey.submitted = true;
+            markStageDone("survey");
+            upsertParticipantRecord();
+            saveState(state);
+            goToStage("outro");
+          };
+        }
+
+        const backToSurveyBtn = document.getElementById("back-to-survey-btn");
+        if (backToSurveyBtn) {
+          backToSurveyBtn.onclick = () => goToStage("survey");
+        }
+
+        const goCertFromOutroBtn = document.getElementById("go-cert-from-outro-btn");
+        if (goCertFromOutroBtn) {
+          goCertFromOutroBtn.onclick = () => {
+            markStageDone("outro");
+            saveState(state);
+            goToStage("certificate");
+          };
+        }
+
+        const goFollowupFromOutroBtn = document.getElementById("go-followup-from-outro-btn");
+        if (goFollowupFromOutroBtn) {
+          goFollowupFromOutroBtn.onclick = () => {
+            markStageDone("outro");
+            saveState(state);
+            goToStage("followup");
+          };
+        }
+
+        const backToOutroBtn = document.getElementById("back-to-outro-btn");
+        if (backToOutroBtn) {
+          backToOutroBtn.onclick = () => goToStage("outro");
+        }
+
+        const downloadPngBtn = document.getElementById("download-cert-png-btn");
+        if (downloadPngBtn) {
+          downloadPngBtn.onclick = downloadCertificatePng;
+        }
+
+        const printPdfBtn = document.getElementById("print-cert-pdf-btn");
+        if (printPdfBtn) {
+          printPdfBtn.onclick = () => window.print();
+        }
+
+        const goFollowupFromCertBtn = document.getElementById("go-followup-from-cert-btn");
+        if (goFollowupFromCertBtn) {
+          goFollowupFromCertBtn.onclick = () => {
+            markStageDone("certificate");
+            saveState(state);
+            goToStage("followup");
+          };
+        }
+
+        const backToCertBtn = document.getElementById("back-to-cert-btn");
+        if (backToCertBtn) {
+          backToCertBtn.onclick = () => goToStage("certificate");
+        }
+
+        const followupForm = document.getElementById("followup-form");
+        if (followupForm) {
+          followupForm.onsubmit = (e) => {
+            e.preventDefault();
+            state.followup.appliedPlan = document.getElementById("fu-applied")?.value || "";
+            state.followup.impactLevel = document.getElementById("fu-impact")?.value || "";
+            state.followup.reflection = (document.getElementById("fu-reflection")?.value || "").trim();
+            state.followup.nextAction = (document.getElementById("fu-next")?.value || "").trim();
+            state.followup.submitted = true;
+            markStageDone("followup");
+            upsertParticipantRecord();
+            saveState(state);
+            setNotice("تم حفظ بيانات متابعة قياس الأثر بنجاح.");
+          };
+        }
+
+        const openTrainerBtn = document.getElementById("open-trainer-btn");
+        if (openTrainerBtn) {
+          openTrainerBtn.onclick = () => {
+            trainerModalOpen = true;
+            trainerError = "";
+            passNotice = "";
+            render();
+          };
+        }
+
+        const closeTrainerBtn = document.getElementById("close-trainer-btn");
+        if (closeTrainerBtn) {
+          closeTrainerBtn.onclick = () => {
+            trainerModalOpen = false;
+            trainerError = "";
+            render();
+          };
+        }
+
+        const lockTrainerBtn = document.getElementById("lock-trainer-btn");
+        if (lockTrainerBtn) {
+          lockTrainerBtn.onclick = () => {
+            trainerUnlocked = false;
+            trainerPassInput = "";
+            trainerError = "";
+            render();
+          };
+        }
+
+        const trainerAuthForm = document.getElementById("trainer-auth-form");
+        if (trainerAuthForm) {
+          trainerAuthForm.onsubmit = (e) => {
+            e.preventDefault();
+            const val = (document.getElementById("trainer-pass-input")?.value || "").trim();
+            if (val === getTrainerPass()) {
+              trainerUnlocked = true;
+              trainerPassInput = "";
+              trainerError = "";
+              render();
+            } else {
+              trainerError = "الرقم السري غير صحيح.";
+              render();
+            }
+          };
+        }
+
+        document.querySelectorAll("[data-ttab]").forEach((btn) => {
+          btn.onclick = () => {
+            activeTrainerTab = btn.getAttribute("data-ttab") || "overview";
+            render();
+          };
+        });
+
+        const exportCsvBtn = document.getElementById("trainer-export-csv");
+        if (exportCsvBtn) exportCsvBtn.onclick = exportCsv;
+
+        const exportJsonBtn = document.getElementById("trainer-export-json");
+        if (exportJsonBtn) exportJsonBtn.onclick = exportJsonBackup;
+
+        const printReportBtn = document.getElementById("trainer-print-btn");
+        if (printReportBtn) printReportBtn.onclick = () => window.print();
+
+        const changePassForm = document.getElementById("change-pass-form");
+        if (changePassForm) {
+          changePassForm.onsubmit = (e) => {
+            e.preventDefault();
+            const np = (document.getElementById("new-pass-input")?.value || "").trim();
+            if (!np) {
+              passNotice = "يرجى إدخال رقم سري صالح.";
+              render();
+              return;
+            }
+            setTrainerPass(np);
+            newPassInput = "";
+            passNotice = "تم تحديث الرقم السري بنجاح.";
+            render();
+          };
+        }
+
+        const resetAllBtn = document.getElementById("reset-all-data-btn");
+        if (resetAllBtn) {
+          resetAllBtn.onclick = () => {
+            state = defaultState();
+            saveState(state);
+            trainerModalOpen = false;
+            trainerUnlocked = false;
+            setNotice("تم مسح البيانات المحلية وإعادة ضبط المنصة.");
+          };
+        }
+      }
+
+      if (state.stage !== "welcome") {
+        ensureTimerRunning();
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
